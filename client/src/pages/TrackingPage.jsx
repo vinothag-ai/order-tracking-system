@@ -20,7 +20,9 @@ function TrackingPage() {
   const fetchOrder = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`/api/orders/${orderId}`);
+      const response = await axios.get(
+  `${import.meta.env.VITE_API_URL}/api/orders/${orderId}`
+);
       setOrder(response.data);
       setError(null);
     } catch (err) {

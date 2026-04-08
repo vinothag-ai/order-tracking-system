@@ -16,7 +16,7 @@ function AdminDashboard() {
   const fetchOrders = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/orders');
+      axios.get(`${import.meta.env.VITE_API_URL}/api/orders/${orderId}`)
       setOrders(response.data);
       calculateStats(response.data);
     } catch (err) {
